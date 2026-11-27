@@ -3,14 +3,412 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My First Website</title>
+
+    <meta
+      name="description"
+      content="Official portfolio of Syed Shehsawar Ahmad, Computer Software Engineering student at UET Mardan."
+    />
+
+    <meta name="author" content="Syed Shehsawar Ahmad" />
+
+    <title>Syed Shehsawar Ahmad | Portfolio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
     <link rel="stylesheet" href="style.css" />
   </head>
-  <body>
-    <h1>My Development Environment Works!</h1>
-    <p>HTML and CSS are working.</p>
 
-    <button onclick="sayHello()">Test JavaScript</button>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="container nav-container">
+        <a href="#home" class="logo"> Syed Shehsawar Ahmad </a>
+
+        <button
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="nav" id="nav-links">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#journey">Journey</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="hero" id="home">
+        <div class="container hero-container">
+          <div class="hero-content reveal">
+            <p class="eyebrow">COMPUTER SOFTWARE ENGINEERING STUDENT</p>
+
+            <h1>
+              Exploring software.<br />
+              Building <span>ideas.</span>
+            </h1>
+
+            <p class="hero-description">
+              I'm Syed Shehsawar Ahmad, a Computer Software Engineering student
+              at UET Mardan. I'm interested in programming, software
+              development, and emerging technologies.
+            </p>
+
+            <div class="hero-buttons">
+              <a href="#projects" class="btn btn-primary"> Explore My Work </a>
+
+              <a href="#contact" class="btn btn-secondary"> Get in Touch ↗ </a>
+            </div>
+
+            <div class="hero-socials">
+              <a
+                href="https://github.com/syedshehsawarahmad-svg"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub ↗
+              </a>
+
+              <a
+                href="https://www.linkedin.com/in/syed-shehsawar-ahmad-ba851b369/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                LinkedIn ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-visual reveal">
+            <div class="profile-card">
+              <div class="profile-image">
+                <div class="profile-placeholder">Syed Shehsawar Ahmad</div>
+
+                <img
+                  src="assets/images/profile.jpg"
+                  alt="Syed Shehsawar Ahmad"
+                  onerror="this.style.display = 'none'"
+                />
+              </div>
+
+              <div class="profile-info">
+                <h3>Syed Shehsawar Ahmad</h3>
+
+                <p>Computer Software Engineering Student</p>
+
+                <span class="status">
+                  <span class="status-dot"></span>
+                  Learning & Building
+                </span>
+              </div>
+            </div>
+
+            <div class="hero-decoration decoration-one"></div>
+            <div class="hero-decoration decoration-two"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section class="section about-section" id="about">
+        <div class="container">
+          <div class="section-heading reveal">
+            <p class="eyebrow">GET TO KNOW ME</p>
+
+            <h2>About <span>Me</span></h2>
+          </div>
+
+          <div class="about-content reveal">
+            <div class="about-text">
+              <p>
+                I am pursuing a BS in Computer Software Engineering at the
+                University of Engineering and Technology, Mardan.
+              </p>
+
+              <p>
+                I enjoy understanding how software works and turning ideas into
+                practical solutions. My current focus is strengthening my
+                programming foundations and exploring web, mobile, and AI-based
+                development.
+              </p>
+
+              <p>
+                I believe in continuous learning, practical experience, and
+                improving through every project.
+              </p>
+            </div>
+
+            <div class="about-details">
+              <div class="detail-item">
+                <span class="detail-label"> Education </span>
+
+                <h3>BS Computer Software Engineering</h3>
+              </div>
+
+              <div class="detail-item">
+                <span class="detail-label"> University </span>
+
+                <h3>UET Mardan</h3>
+              </div>
+
+              <div class="detail-item">
+                <span class="detail-label"> Current Semester </span>
+
+                <h3>5th Semester</h3>
+              </div>
+
+              <div class="detail-item">
+                <span class="detail-label"> Academic Recognition </span>
+
+                <h3>Dean's Honour Certificate</h3>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills Section -->
+      <section class="section skills-section" id="skills">
+        <div class="container">
+          <div class="section-heading reveal">
+            <p class="eyebrow">WHAT I WORK WITH</p>
+
+            <h2>My <span>Skills</span></h2>
+
+            <p class="section-description">
+              Technologies and tools I have been learning and using.
+            </p>
+          </div>
+
+          <div class="skills-grid">
+            <div class="skill-card reveal">
+              <div class="skill-icon">01</div>
+
+              <h3>Programming</h3>
+
+              <p>C, C++, Python</p>
+            </div>
+
+            <div class="skill-card reveal">
+              <div class="skill-icon">02</div>
+
+              <h3>Web Development</h3>
+
+              <p>HTML, CSS, JavaScript</p>
+            </div>
+
+            <div class="skill-card reveal">
+              <div class="skill-icon">03</div>
+
+              <h3>Mobile Development</h3>
+
+              <p>Flutter, Dart, Kotlin</p>
+            </div>
+
+            <div class="skill-card reveal">
+              <div class="skill-icon">04</div>
+
+              <h3>Tools & Technologies</h3>
+
+              <p>Git, VS Code, Databases, APIs</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects Section -->
+      <section class="section projects-section" id="projects">
+        <div class="container">
+          <div class="section-heading reveal">
+            <p class="eyebrow">THINGS I'M WORKING ON</p>
+
+            <h2>Selected <span>Projects</span></h2>
+
+            <p class="section-description">
+              Ideas and projects that reflect my learning journey.
+            </p>
+          </div>
+
+          <div class="projects-grid">
+            <article class="project-card reveal">
+              <div class="project-number">01</div>
+
+              <div class="project-content">
+                <span class="project-category"> Academic Project Idea </span>
+
+                <h3>StudyMate</h3>
+
+                <p>
+                  A student-focused platform concept designed to support study
+                  planning, academic tasks, and productivity.
+                </p>
+
+                <div class="project-tags">
+                  <span>Software Engineering</span>
+                  <span>Productivity</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card reveal">
+              <div class="project-number">02</div>
+
+              <div class="project-content">
+                <span class="project-category"> Development Project </span>
+
+                <h3>AI Assignment Agent</h3>
+
+                <p>
+                  An AI-powered assistant concept to help students manage
+                  classroom assignments and track their submission status.
+                </p>
+
+                <div class="project-tags">
+                  <span>Python</span>
+                  <span>AI</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card reveal">
+              <div class="project-number">03</div>
+
+              <div class="project-content">
+                <span class="project-category"> Personal Project </span>
+
+                <h3>Personal Portfolio</h3>
+
+                <p>
+                  A personal website presenting my background, technical
+                  interests, learning journey, and development work.
+                </p>
+
+                <div class="project-tags">
+                  <span>HTML</span>
+                  <span>CSS</span>
+                  <span>JavaScript</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Journey Section -->
+      <section class="section journey-section" id="journey">
+        <div class="container">
+          <div class="section-heading reveal">
+            <p class="eyebrow">MY BACKGROUND</p>
+
+            <h2>Learning <span>Journey</span></h2>
+          </div>
+
+          <div class="timeline">
+            <div class="timeline-item reveal">
+              <div class="timeline-dot"></div>
+
+              <div class="timeline-content">
+                <span class="timeline-date"> 2024 – Present </span>
+
+                <h3>BS Computer Software Engineering</h3>
+
+                <p>University of Engineering and Technology, Mardan.</p>
+              </div>
+            </div>
+
+            <div class="timeline-item reveal">
+              <div class="timeline-dot"></div>
+
+              <div class="timeline-content">
+                <span class="timeline-date"> Academic Recognition </span>
+
+                <h3>Dean's Honour Certificate</h3>
+
+                <p>
+                  Recognized for academic performance during my university
+                  studies.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section class="section contact-section" id="contact">
+        <div class="container">
+          <div class="contact-content reveal">
+            <p class="eyebrow">LET'S CONNECT</p>
+
+            <h2>
+              Have an idea?<br />
+              Let's <span>talk.</span>
+            </h2>
+
+            <p>
+              I'm open to connecting with people, learning from others, and
+              exploring opportunities in technology.
+            </p>
+
+            <a
+              href="mailto:syedshehsawarahmad@gmail.com"
+              class="btn btn-primary"
+            >
+              Email Me ↗
+            </a>
+
+            <div class="contact-links">
+              <a href="mailto:syedshehsawarahmad@gmail.com">
+                syedshehsawarahmad@gmail.com
+              </a>
+
+              <a
+                href="https://github.com/syedshehsawarahmad-svg"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub ↗
+              </a>
+
+              <a
+                href="https://www.linkedin.com/in/syed-shehsawar-ahmad-ba851b369/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                LinkedIn ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container footer-content">
+        <a href="#home" class="logo"> Syed Shehsawar Ahmad </a>
+
+        <p>Designed and built by Syed Shehsawar Ahmad.</p>
+
+        <p>© <span id="current-year"></span> All rights reserved.</p>
+      </div>
+    </footer>
 
     <script src="script.js"></script>
   </body>
