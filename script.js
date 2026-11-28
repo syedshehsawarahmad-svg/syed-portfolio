@@ -1,34 +1,32 @@
 "use strict";
 
-/* ==========================================
-   PERSONAL PORTFOLIO
-   Developed by Syed Shehsawar Ahmad
-========================================== */
+/* =====================================================
+   SYED SHEHSAWAR AHMAD
+   PORTFOLIO JAVASCRIPT
+===================================================== */
 
-/* 1. SELECT HTML ELEMENTS */
+document.documentElement.classList.add("js-enabled");
+
+/* 1. SELECT ELEMENTS */
 
 const menuToggle = document.getElementById("menu-toggle");
 const navLinks = document.getElementById("nav-links");
 const currentYear = document.getElementById("current-year");
+const mouseGlow = document.getElementById("mouse-glow");
 
 const navigationLinks = document.querySelectorAll('#nav-links a[href^="#"]');
 
 const sections = document.querySelectorAll("main section[id]");
-const revealElements = document.querySelectorAll(".reveal");
 
-/* 2. MOBILE NAVIGATION */
+/* 2. AUTOMATIC FOOTER YEAR */
 
-function openMobileMenu() {
-  if (!menuToggle || !navLinks) return;
-
-  navLinks.classList.add("open");
-  menuToggle.classList.add("active");
-
-  menuToggle.setAttribute("aria-expanded", "true");
-  menuToggle.setAttribute("aria-label", "Close navigation menu");
+if (currentYear) {
+  currentYear.textContent = new Date().getFullYear();
 }
 
-function closeMobileMenu() {
+/* 3. MOBILE MENU */
+
+function closeMenu() {
   if (!menuToggle || !navLinks) return;
 
   navLinks.classList.remove("open");
@@ -38,192 +36,190 @@ function closeMobileMenu() {
   menuToggle.setAttribute("aria-label", "Open navigation menu");
 }
 
-function toggleMobileMenu() {
-  if (!navLinks) return;
-
-  if (navLinks.classList.contains("open")) {
-    closeMobileMenu();
-  } else {
-    openMobileMenu();
-  }
-}
-
-if (menuToggle && navLinks) {
-  menuToggle.addEventListener("click", toggleMobileMenu);
-}
-
-// Close menu after clicking a navigation link
-navigationLinks.forEach((link) => {
-  link.addEventListener("click", closeMobileMenu);
-});
-
-// Close menu when clicking outside
-document.addEventListener("click", (event) => {
+function toggleMenu() {
   if (!menuToggle || !navLinks) return;
 
-  const clickedInsideMenu = navLinks.contains(event.target);
+  const isOpen = navLinks.classList.toggle("open");
+
+  menuToggle.classList.toggle("active", isOpen);
+
+  menuToggle.setAttribute("aria-expanded", String(isOpen));
+
+  menuToggle.setAttribute(
+    "aria-label",
+    isOpen ? "Close navigation menu" : "Open navigation menu",
+  );
+}
+
+if (menuToggle) {
+  menuToggle.addEventListener("click", toggleMenu);
+}
+
+/* Close after clicking a link */
+
+navigationLinks.forEach(function (link) {
+  link.addEventListener("click", closeMenu);
+});
+
+/* Close using Escape */
+
+document.addEventListener("keydown", function (event) {
+  if (event.key === "Escape") {
+    closeMenu();
+  }
+});
+
+/* Close by clicking outside */
+
+document.addEventListener("click", function (event) {
+  if (!menuToggle || !navLinks) return;
+
+  const clickedMenu = navLinks.contains(event.target);
   const clickedButton = menuToggle.contains(event.target);
 
-  if (!clickedInsideMenu && !clickedButton) {
-    closeMobileMenu();
+  if (!clickedMenu && !clickedButton) {
+    closeMenu();
   }
 });
 
-// Close menu with Escape key
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") {
-    closeMobileMenu();
+/* Close on desktop resizing */
+
+window.addEventListener("resize", function () {
+  if (window.innerWidth > 800) {
+    closeMenu();
   }
 });
 
-// Close menu when switching to desktop
-window.addEventListener("resize", () => {
-  if (window.innerWidth > 768) {
-    closeMobileMenu();
-  }
-});
+/* 4. ACTIVE NAVIGATION */
 
-/* 3. SMOOTH SCROLLING */
+function setActiveLink(sectionId) {
+  navigationLinks.forEach(function (link) {
+    const target = link.getAttribute("href");
 
-function scrollToSection(target) {
-  if (!target) return;
+    if (target === "#" + sectionId) {
+      link.classList.add("active");
 
-  const header = document.querySelector(".header");
-  const headerHeight = header ? header.offsetHeight : 0;
+      link.setAttribute("aria-current", "location");
+    } else {
+      link.classList.remove("active");
 
-  const targetPosition =
-    target.getBoundingClientRect().top + window.scrollY - headerHeight;
-
-  const reducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)",
-  ).matches;
-
-  window.scrollTo({
-    top: Math.max(0, targetPosition),
-    behavior: reducedMotion ? "auto" : "smooth",
+      link.removeAttribute("aria-current");
+    }
   });
 }
 
-document.querySelectorAll('a[href^="#"]').forEach((link) => {
-  link.addEventListener("click", (event) => {
-    const targetId = link.getAttribute("href");
+if ("IntersectionObserver" in window) {
+  const sectionObserver = new IntersectionObserver(
+    function (entries) {
+      const visible = entries
+        .filter(function (entry) {
+          return entry.isIntersecting;
+        })
+        .sort(function (a, b) {
+          return b.intersectionRatio - a.intersectionRatio;
+        });
 
-    if (!targetId || targetId === "#") return;
+      if (visible.length > 0) {
+        setActiveLink(visible[0].target.id);
+      }
+    },
+    {
+      rootMargin: "-20% 0px -60% 0px",
+      threshold: [0, 0.15, 0.3, 0.5, 0.75],
+    },
+  );
 
-    const target = document.querySelector(targetId);
-
-    if (!target) return;
-
-    event.preventDefault();
-
-    scrollToSection(target);
-
-    history.replaceState(null, "", targetId);
+  sections.forEach(function (section) {
+    sectionObserver.observe(section);
   });
-});
-
-/* 4. DYNAMIC FOOTER YEAR */
-
-function updateFooterYear() {
-  if (!currentYear) return;
-
-  currentYear.textContent = new Date().getFullYear();
 }
 
-updateFooterYear();
+/* 5. SCROLL REVEAL */
 
-/* 5. SCROLL REVEAL ANIMATIONS */
+const revealElements = document.querySelectorAll(".reveal");
 
-function initializeRevealAnimations() {
-  const reducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)",
-  ).matches;
+const reducedMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)",
+).matches;
 
-  // Keep content visible if animations are unsupported
-  if (reducedMotion || !("IntersectionObserver" in window)) {
-    revealElements.forEach((element) => {
-      element.classList.add("reveal-visible");
-    });
-
-    return;
-  }
-
-  document.documentElement.classList.add("js-enabled");
-
+if ("IntersectionObserver" in window && !reducedMotion) {
   const revealObserver = new IntersectionObserver(
-    (entries, observer) => {
-      entries.forEach((entry) => {
+    function (entries, observer) {
+      entries.forEach(function (entry) {
         if (entry.isIntersecting) {
-          entry.target.classList.add("reveal-visible");
+          entry.target.classList.add("is-visible");
 
-          // Animate each element only once
           observer.unobserve(entry.target);
         }
       });
     },
     {
-      threshold: 0.12,
-      rootMargin: "0px 0px -40px 0px",
+      threshold: 0.1,
+      rootMargin: "0px 0px -35px 0px",
     },
   );
 
-  revealElements.forEach((element) => {
+  revealElements.forEach(function (element) {
     revealObserver.observe(element);
   });
-}
-
-initializeRevealAnimations();
-
-/* 6. ACTIVE NAVIGATION */
-
-function initializeActiveNavigation() {
-  if (!("IntersectionObserver" in window) || sections.length === 0) {
-    return;
-  }
-
-  const sectionObserver = new IntersectionObserver(
-    (entries) => {
-      const visibleSections = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((a, b) => {
-          return b.intersectionRatio - a.intersectionRatio;
-        });
-
-      if (visibleSections.length === 0) return;
-
-      const activeSectionId = visibleSections[0].target.id;
-
-      navigationLinks.forEach((link) => {
-        const isActive = link.getAttribute("href") === `#${activeSectionId}`;
-
-        link.classList.toggle("active", isActive);
-
-        if (isActive) {
-          link.setAttribute("aria-current", "location");
-        } else {
-          link.removeAttribute("aria-current");
-        }
-      });
-    },
-    {
-      threshold: [0.15, 0.3, 0.5, 0.7],
-      rootMargin: "-15% 0px -55% 0px",
-    },
-  );
-
-  sections.forEach((section) => {
-    sectionObserver.observe(section);
+} else {
+  revealElements.forEach(function (element) {
+    element.classList.add("is-visible");
   });
 }
 
-initializeActiveNavigation();
+/* 6. MOUSE FOLLOWING GREEN LIGHT */
 
-/* 7. INITIAL PAGE SETUP */
+const hasMouse = window.matchMedia(
+  "(hover: hover) and (pointer: fine)",
+).matches;
 
-// Keep the mobile menu closed when the page loads
-closeMobileMenu();
+if (hasMouse && mouseGlow && !reducedMotion) {
+  let animationFrame;
 
-// Prevent automatic restoration of an old scroll position
-if ("scrollRestoration" in history) {
-  history.scrollRestoration = "manual";
+  document.addEventListener(
+    "pointermove",
+    function (event) {
+      cancelAnimationFrame(animationFrame);
+
+      animationFrame = requestAnimationFrame(function () {
+        mouseGlow.style.transform = `translate3d(${event.clientX - 175}px, ${event.clientY - 175}px, 0)`;
+
+        mouseGlow.classList.add("visible");
+      });
+    },
+    { passive: true },
+  );
+
+  document.addEventListener("pointerleave", function () {
+    mouseGlow.classList.remove("visible");
+  });
 }
+
+/* 7. HASH NAVIGATION */
+
+window.addEventListener("hashchange", function () {
+  closeMenu();
+
+  const sectionId = window.location.hash.substring(1);
+
+  if (sectionId) {
+    setActiveLink(sectionId);
+  }
+});
+
+/* 8. INITIAL PAGE SETUP */
+
+document.addEventListener("DOMContentLoaded", function () {
+  closeMenu();
+
+  if (window.location.hash) {
+    const sectionId = window.location.hash.substring(1);
+
+    const target = document.getElementById(sectionId);
+
+    if (target) {
+      setActiveLink(sectionId);
+    }
+  }
+});
