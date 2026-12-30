@@ -2,7 +2,7 @@
 
 A static portfolio built with HTML, CSS and JavaScript. It brings together my software engineering studies at UET Mardan, projects and contact links.
 
-[GitHub profile](https://github.com/syedshehsawarahmad-svg) · [LinkedIn](https://www.linkedin.com/in/syed-shehsawar-ahmad-ba851b369/)
+**[Live portfolio](https://syed-portfolio-three-blond.vercel.app/)** · [GitHub profile](https://github.com/syedshehsawarahmad-svg) · [LinkedIn](https://www.linkedin.com/in/syed-shehsawar-ahmad-ba851b369/)
 
 ## Run locally
 
