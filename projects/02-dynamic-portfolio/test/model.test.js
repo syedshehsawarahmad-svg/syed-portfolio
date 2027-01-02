@@ -1,0 +1,11 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {seed} from "../lib/seed.js";
+import {validate,publicData,safeUrl,includesMedia} from "../lib/model.js";
+import {seal,unseal,authenticated} from "../lib/auth.js";
+test("initial public content is valid",()=>assert.equal(validate(seed).profile.name,"Syed Shehsawar Ahmad"));
+test("hidden entries are excluded from anonymous responses",()=>{const d=structuredClone(seed);d.projects[0].visible=false;assert.equal(publicData(validate(d)).projects.length,seed.projects.length-1);});
+test("URLs reject executable and insecure protocols",()=>{for(const s of ["javascript:alert(1)","http://example.com","data:text/html,a","/api/media?id=%ZZ"])assert.throws(()=>safeUrl(s));});
+test("valid uploaded media accepted and discoverable only when referenced",()=>{const id="media/12345678-1234-1234-1234-123456789abc.jpg",url="/api/media?id="+encodeURIComponent(id);assert.equal(safeUrl(url),url);assert.equal(includesMedia({photo:url},id),true);assert.equal(includesMedia({},id),false);});
+test("session encryption rejects tampering and expired sessions",()=>{process.env.SESSION_SECRET="unit-test-secret-value-long-enough-for-key";const t=seal({type:"session",owner:"230307586",exp:Date.now()+10000});assert.equal(authenticated({headers:{cookie:"__Host-portfolio_session="+t}}),true);assert.equal(unseal(t.slice(0,-5)+"xxxxx"),null);assert.equal(unseal(seal({exp:Date.now()-1})),null);assert.equal(authenticated({headers:{cookie:""}}),false);});
+test("required titles and email validation",()=>{const d=structuredClone(seed);d.projects[0].title="";assert.throws(()=>validate(d));d.projects[0].title="Valid";d.profile.email="invalid";assert.throws(()=>validate(d));});

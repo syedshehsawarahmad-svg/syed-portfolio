@@ -1,0 +1,1 @@
+{"name":"syed-dynamic-portfolio","version":"1.0.0","private":true,"type":"module","engines":{"node":">=22"},"scripts":{"test":"node --test"},"dependencies":{"@vercel/blob":"^2.0.0"}}

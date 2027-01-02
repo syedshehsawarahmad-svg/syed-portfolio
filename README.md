@@ -23,3 +23,11 @@ Visit http://127.0.0.1:8000. No build step or database is required.
 ## Before publishing
 
 Check the navigation on a narrow screen, close the menu with Escape, and verify the project and contact links in a signed-out browser.
+
+
+## Portfolio projects
+
+| Project | Source | Live site |
+|---|---|---|
+| 01 · Static portfolio | [Original site](projects/01-static-portfolio/) | [Static portfolio](https://syed-portfolio-three-blond.vercel.app/) |
+| 02 · Dynamic portfolio | [Full-stack portfolio and owner dashboard](projects/02-dynamic-portfolio/) | [Dynamic portfolio](https://syed-dynamic-portfolio.vercel.app/) |
